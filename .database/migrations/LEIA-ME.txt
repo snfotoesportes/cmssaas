@@ -1,0 +1,1 @@
+Histórico/backup das alterações de schema já aplicadas ao banco (não é lido em runtime — ver admin/model/MigracaoModel.php). Convenção de nome: NNN_descricao_curta.sql, numeração sequencial sem reaproveitar números (ex.: 001_criacao_inicial.sql, 002_adiciona_campo_x.sql).

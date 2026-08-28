@@ -1,0 +1,11 @@
+Bootstrap 5.3.8 hospedado localmente nesta pasta, referenciado em todo o
+projeto (frontend e admin) via BASE_URL:
+  <?php echo BASE_URL; ?>/libs/bootstrap/css/bootstrap.min.css
+  <?php echo BASE_URL; ?>/libs/bootstrap/js/bootstrap.bundle.min.js
+
+Arquivos:
+  css/bootstrap.min.css
+  js/bootstrap.bundle.min.js
+(os demais arquivos do pacote oficial, como as variantes .rtl, grid isolado
+e os .map de debug, não são carregados pelo projeto — podem ficar aqui sem
+problema, só não são referenciados em nenhum lugar.)

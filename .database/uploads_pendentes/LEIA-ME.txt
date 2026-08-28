@@ -1,0 +1,1 @@
+Pasta de estágio temporária para migrations enviadas pela tela Configurações do Site → Banco de Dados de Produção. Necessário permissão de escrita (chmod 755 ou 775) no servidor. Arquivos aqui são apagados automaticamente após a execução com sucesso.

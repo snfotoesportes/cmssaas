@@ -1,0 +1,23 @@
+# Credenciais reais de conexão (preenchido por ambiente, nunca versionar)
+admin/config/config.php
+
+# Mídia enviada pelo admin (mantém só os marcadores de pasta)
+assets/uploads/
+!assets/uploads/LEIA-ME.txt
+
+# Estágio temporário de migrations enviadas pelo admin
+.database/uploads_pendentes/*
+!.database/uploads_pendentes/LEIA-ME.txt
+
+# Log de erros do sistema de debug (quando existir)
+.database/erros.log
+
+# Lixo de sistema operacional / editor
+Thumbs.db
+ehthumb.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

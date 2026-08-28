@@ -1,0 +1,68 @@
+RewriteEngine On
+
+# ============================================================
+# ADMIN — autenticação
+# ============================================================
+RewriteRule ^admin/entrar/?$ admin/login.php [L,QSA]
+RewriteRule ^admin/sair/?$ admin/logout.php [L,QSA]
+RewriteRule ^admin/acesso-negado/?$ admin/views/unauthorized.php [L,QSA]
+RewriteRule ^admin/trocar-senha-inicial/?$ admin/trocar-senha-inicial.php [L,QSA]
+RewriteRule ^admin/recuperar-senha/?$ admin/recuperar-senha.php [L,QSA]
+RewriteRule ^admin/recuperar-senha/([a-f0-9]{32,})/?$ admin/recuperar-senha-token.php?token=$1 [L,QSA]
+RewriteRule ^admin/painel/?$ admin/dashboard.php [L,QSA]
+RewriteRule ^admin/?$ admin/dashboard.php [L,QSA]
+
+# ============================================================
+# ADMIN — CRUDs simples (Usuários, Permissões). Todos seguem o mesmo
+# padrão de URL:
+#   /admin/{entidade}                 -> listagem
+#   /admin/{entidade}/novo            -> formulário de criação
+#   /admin/{entidade}/editar/{id}     -> formulário de edição
+#   /admin/{entidade}/excluir/{id}    -> exclui e volta pra listagem
+#   /admin/{entidade}/ativar/{id}     -> alterna ativo/inativo
+# ============================================================
+RewriteRule ^admin/usuarios/desbloquear/([0-9]+)/?$ admin/usuarios.php?action=desbloquear&id=$1 [L,QSA]
+RewriteRule ^admin/perfil/?$ admin/perfil.php [L,QSA]
+
+# ADMIN — SEO do Site (fora do regex genérico de CRUDs abaixo: essa
+# entidade não tem /novo nem /excluir, só listagem + edição por página).
+RewriteRule ^admin/seo/paginas/editar/([0-9]+)/?$ admin/seo-paginas-form.php?id=$1 [L,QSA]
+RewriteRule ^admin/seo/?$ admin/seo.php [L,QSA]
+
+RewriteRule ^admin/(usuarios|permissoes)/novo/?$ admin/$1-form.php [L,QSA]
+RewriteRule ^admin/(usuarios|permissoes)/editar/([0-9]+)/?$ admin/$1-form.php?id=$2 [L,QSA]
+RewriteRule ^admin/(usuarios|permissoes)/excluir/([0-9]+)/?$ admin/$1.php?action=delete&id=$2 [L,QSA]
+RewriteRule ^admin/(usuarios|permissoes)/ativar/([0-9]+)/?$ admin/$1.php?action=toggle&id=$2 [L,QSA]
+RewriteRule ^admin/(usuarios|permissoes)/?$ admin/$1.php [L,QSA]
+
+# ============================================================
+# ADMIN — Configurações do Site (registro único, página temporária,
+# execução de migrações) e Configurações de Contato (registro único)
+# ============================================================
+RewriteRule ^admin/configuracoes-site/?$ admin/configuracoes-site.php [L,QSA]
+RewriteRule ^admin/configuracoes-contato/?$ admin/configuracoes-contato.php [L,QSA]
+
+# ============================================================
+# SITE PÚBLICO — SEO (sitemap.xml e robots.txt gerados dinamicamente)
+# ============================================================
+RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+RewriteRule ^robots\.txt$ robots.php [L,QSA]
+
+# ============================================================
+# SITE PÚBLICO — remove a extensão .php de qualquer página da raiz
+# (ex.: /quem-somos -> quem-somos.php, /cases -> cases.php).
+# Só entra em ação se não existir arquivo/pasta real com esse nome.
+# ============================================================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([a-zA-Z0-9\-]+)/?$ $1.php [L,QSA]
+
+# Bloqueia acesso direto às pastas internas do sistema (nunca devem
+# ser abertas pelo navegador).
+RewriteRule ^admin/(model|controllers|config)/ - [F,L]
+
+# Bloqueia acesso a schema.sql, aos arquivos de migration (histórico/backup,
+# não devem ficar legíveis por URL direta) e à pasta de estágio onde uma
+# migration enviada pelo admin fica entre o upload e a execução.
+RewriteRule ^\.database/ - [F,L]
