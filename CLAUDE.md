@@ -1,4 +1,4 @@
-# snfotoesportes / cmssass — CMS (esqueleto)
+# snfotoesportes / cmssaas — CMS (esqueleto)
 
 ## Visão geral
 
@@ -7,7 +7,7 @@ Este diretório contém **apenas o esqueleto genérico de um CMS** em PHP 8 + My
 negócio própria ainda.
 
 O esqueleto foi **copiado do projeto `crinstalacoeseletricas`** (que por sua vez
-o herdou do projeto `tpmfc`). O nome de marca foi trocado para **`cmssass`**
+o herdou do projeto `tpmfc`). O nome de marca foi trocado para **`cmssaas`**
 (fallback em `helpers.php` / `ConfiguracaoSiteModel.php` e DEFAULT do
 `schema.sql`), os seeds do projeto de origem foram removidos e as credenciais de
 produção limpas de `config.php`. Falta o site público e os arquivos estáticos
@@ -145,7 +145,7 @@ require __DIR__ . '/views/<pasta>/<arquivo>.php';
 | `reset_senha_tokens` | recuperação de senha (só hash do token) |
 | `seo_paginas` | SEO por página fixa (vazia; linhas entram por migration junto com as páginas do site) |
 | `configuracoes_seo` | registro único (sem seed — `garantirRegistro()` cria em runtime) |
-| `configuracoes_site` | registro único (sem seed — criado em runtime com `nome_site` = `cmssass` via DEFAULT) |
+| `configuracoes_site` | registro único (sem seed — criado em runtime com `nome_site` = `cmssaas` via DEFAULT) |
 | `configuracoes_contato` | registro único (sem seed — criado vazio em runtime; preenchido pelo CRUD do admin) |
 | `migracoes_log` | histórico informativo de migrations |
 
@@ -230,7 +230,7 @@ numeração sequencial sem reaproveitar números. O arquivo é histórico/backup
    preencher ao configurar a hospedagem. Depois de importar, criar `001_*.sql`
    como primeira migration.
 
-*(Feito: marca → `cmssass`; `assets/{img,js,css}/` criadas; `schema.sql` sem
+*(Feito: marca → `cmssaas`; `assets/{img,js,css}/` criadas; `schema.sql` sem
 seeds (só o admin de desenvolvimento); credenciais de produção do projeto de
 origem removidas de `config.php`; repositório git inicializado com `.gitignore`
 — `admin/config/config.php`, mídia de upload e `.database/uploads_pendentes/*`

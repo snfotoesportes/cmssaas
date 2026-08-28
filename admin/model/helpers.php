@@ -55,7 +55,7 @@ if ( ! function_exists( 'cms_config_site' ) ) {
 		$logo      = trim( (string) ( $config['logo_url'] ?? '' ) );
 		$favicon   = trim( (string) ( $config['favicon_url'] ?? '' ) );
 		return array(
-			'nome'        => $nome !== '' ? $nome : 'cmssass',
+			'nome'        => $nome !== '' ? $nome : 'cmssaas',
 			'slogan'      => $slogan,
 			'descricao'   => $descricao,
 			'logo_url'    => $logo,

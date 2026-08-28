@@ -1,5 +1,5 @@
 -- ============================================================
--- cmssass — Schema do banco de dados
+-- cmssaas — Schema do banco de dados
 --
 -- ATENÇÃO: este script APAGA e recria todas as tabelas listadas
 -- abaixo (DROP TABLE + CREATE TABLE), garantindo que a estrutura
@@ -203,11 +203,11 @@ CREATE TABLE configuracoes_seo (
 -- Controla a identidade (nome/slogan/descrição/logo/favicon) e a
 -- página temporária/manutenção que substitui a home quando ativada.
 -- Sem INSERT aqui — ConfiguracaoSiteModel::garantirRegistro() cria a
--- linha (id=1) sob demanda, usando o DEFAULT 'cmssass' de nome_site.
+-- linha (id=1) sob demanda, usando o DEFAULT 'cmssaas' de nome_site.
 -- ------------------------------------------------------------
 CREATE TABLE configuracoes_site (
   id                        TINYINT UNSIGNED PRIMARY KEY DEFAULT 1,
-  nome_site                 VARCHAR(150) NOT NULL DEFAULT 'cmssass',
+  nome_site                 VARCHAR(150) NOT NULL DEFAULT 'cmssaas',
   slogan                    VARCHAR(150) NOT NULL DEFAULT '',
   descricao                 VARCHAR(255) NOT NULL DEFAULT '',
   logo_url                  VARCHAR(255) NULL,

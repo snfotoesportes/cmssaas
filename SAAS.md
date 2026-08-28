@@ -1,4 +1,4 @@
-# Pesquisa — Transformar o CMS `cmssass` num produto SaaS multi-cliente
+# Pesquisa — Transformar o CMS `cmssaas` num produto SaaS multi-cliente
 
 > Documento de estudo. Não é plano de implementação fechado — é o levantamento
 > técnico para decidirmos, com calma, qual arquitetura adotar e em que ordem.
@@ -10,7 +10,7 @@
 
 ## 1. Ponto de partida e o que você descreveu
 
-Hoje o `cmssass` é um **CMS single-tenant**: um código, um banco, um site. Para
+Hoje o `cmssaas` é um **CMS single-tenant**: um código, um banco, um site. Para
 atender vários clientes, o modelo implícito na sua pergunta é:
 
 > "Manipular vários clientes em contas FTP diferentes."
@@ -161,7 +161,7 @@ convenção de migrations `NNN_descricao.sql`. **Feito.**
 ### Fase 1 — Deploy e migração em frota (ainda multi-instância / FTP)
 - Repo Git central + pipeline de deploy para lista de alvos.
 - Runner de migrações em lote.
-- Health check + painel simples de status (pode ser um `cmssass` "mestre").
+- Health check + painel simples de status (pode ser um `cmssaas` "mestre").
 - Backup automatizado por instância para storage externo.
 - **Ganho:** para de doer manter 10-20 clientes. Sem mudar hospedagem.
 
@@ -222,7 +222,7 @@ provisionamento, frota de migrações, observabilidade.
 
 ### Peças novas de código a introduzir
 
-1. **Banco de controle** (`cmssass_control`): tabelas `tenants`, `dominios`,
+1. **Banco de controle** (`cmssaas_control`): tabelas `tenants`, `dominios`,
    `planos`, `uso_mensal`, `jobs`, `admins_plataforma`. É o "cérebro" — nunca
    contém dado de cliente, só metadados.
 2. **`TenantContext`**: resolvido uma vez no boot a partir do host. Carrega
@@ -286,22 +286,22 @@ menos ops).
 
 ### 7.1. Formas de identificar o tenant na requisição
 
-1. **Subdomínio da plataforma:** `acme.cmssass.app` → wildcard DNS `*.cmssass.app`
+1. **Subdomínio da plataforma:** `acme.cmssaas.app` → wildcard DNS `*.cmssaas.app`
    + wildcard TLS. Zero configuração por cliente. Melhor default.
-2. **Path:** `cmssass.app/acme/...` — mais simples de TLS (um cert), mas polui
+2. **Path:** `cmssaas.app/acme/...` — mais simples de TLS (um cert), mas polui
    URLs e complica cookies/base href. Menos usado.
 3. **Domínio próprio do cliente:** `www.clientedocliente.com.br` → cliente aponta
    um CNAME/A para você; você emite o cert (ACME) e mapeia o host → tenant.
    Essencial para site institucional público (o cliente quer o domínio dele).
 4. **Header/token:** só para APIs.
 
-Para o `cmssass` (sites institucionais), o normal é: **subdomínio interno para o
+Para o `cmssaas` (sites institucionais), o normal é: **subdomínio interno para o
 /admin** e **domínio próprio para o site público**, ambos apontando pro mesmo
 tenant.
 
 ### 7.2. SSL em escala
 
-- Wildcard cert para `*.cmssass.app` (um cert, cobre todos os subdomínios).
+- Wildcard cert para `*.cmssaas.app` (um cert, cobre todos os subdomínios).
 - Domínios próprios: **um cert DV por domínio**, emitido e renovado
   automaticamente via Let's Encrypt/ACME (`certbot`, `lego`, ou Caddy/Traefik
   que fazem sozinho). Alternativa gerenciada: **Cloudflare for SaaS / Custom
@@ -539,7 +539,7 @@ Dois "admins" diferentes:
 |---|---|---|
 | Quem usa | admin/editor **do cliente** | você e sua equipe |
 | Escopo | um tenant (o do host atual) | todos os tenants |
-| Onde roda | subdomínio/domínio do tenant | domínio próprio seu (`console.cmssass.app`), IP restrito / VPN / 2FA |
+| Onde roda | subdomínio/domínio do tenant | domínio próprio seu (`console.cmssaas.app`), IP restrito / VPN / 2FA |
 | Funções | conteúdo, SEO, usuários, config do site | criar/suspender/exportar tenant, planos, billing, uso, saúde da frota, rodar migrações, impersonar, ver logs |
 | Banco | banco do tenant | banco de controle |
 

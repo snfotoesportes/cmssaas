@@ -13,7 +13,7 @@ class ConfiguracaoSiteModel {
 		$pdo = Database::getConnection();
 		$existe = $pdo->query( 'SELECT COUNT(*) AS total FROM configuracoes_site WHERE id = 1' )->fetch();
 		if ( (int) $existe['total'] === 0 ) {
-			$pdo->exec( "INSERT INTO configuracoes_site (id, nome_site, slogan, descricao, pagina_temporaria_ativa, pagina_temporaria_titulo, pagina_temporaria_texto) VALUES (1, 'cmssass', '', '', 0, '', '')" );
+			$pdo->exec( "INSERT INTO configuracoes_site (id, nome_site, slogan, descricao, pagina_temporaria_ativa, pagina_temporaria_titulo, pagina_temporaria_texto) VALUES (1, 'cmssaas', '', '', 0, '', '')" );
 		}
 	}
 
